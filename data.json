@@ -1,9 +1,27 @@
 {
-  "generated": "26 Dec 2026, 20:48 IST",
+  "generated": "26 Dec 2026, 21:03 IST",
   "disclaimer": "Rule-based analysis of public data. Past patterns do not guarantee future returns. Check the company's latest filings before acting.",
+  "week_from": "2026-12-17",
+  "week_to": "2026-12-24",
   "picks": [
     {
       "symbol": "ICICIBANK.NS",
+      "analysis": {
+        "positives": [
+          "Trend: price above 50-day and 200-day averages",
+          "Last month: +0.0%",
+          "Last 6 months: +0.2%",
+          "RSI 41",
+          "Return on equity 16%",
+          "P/E 20.0"
+        ],
+        "negatives": [
+          "Last week: -1.8%"
+        ],
+        "news": [],
+        "net": 5,
+        "suggestion": "The data leans positive. A small starting position may be reasonable, with a stop-loss set before you buy."
+      },
       "name": "ICICI BANK LTD.",
       "sector": "Financial Services",
       "pe": 20.017193,
@@ -21,6 +39,8 @@
       "ret_1y": 21.5,
       "ret_1w": -1.8,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 40.6,
       "expected_move_pct": 6.5,
       "hist_win_rate_pct": 55.0,
@@ -38,13 +58,29 @@
     },
     {
       "symbol": "TCS.NS",
+      "analysis": {
+        "positives": [
+          "Last 6 months: +0.2%",
+          "RSI 43",
+          "Return on equity 46%",
+          "Debt to equity 10%",
+          "P/E 17.3"
+        ],
+        "negatives": [
+          "Last week: -0.8%",
+          "Last month: -0.1%"
+        ],
+        "news": [],
+        "net": 3,
+        "suggestion": "The data leans positive. A small starting position may be reasonable, with a stop-loss set before you buy."
+      },
       "name": "TATA CONSULTANCY SERV LT",
       "sector": "Technology",
       "pe": 17.34824,
       "roe": 0.45573002,
       "debt_equity": 9.83,
       "profit_margin": 0.1822,
-      "market_cap": 8954403880960,
+      "market_cap": null,
       "price": 2474.9,
       "sma50": 2504.06,
       "sma200": 2326.56,
@@ -55,6 +91,8 @@
       "ret_1y": -19.8,
       "ret_1w": -0.8,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 43.2,
       "expected_move_pct": 9.1,
       "hist_win_rate_pct": 43.0,
@@ -73,9 +111,26 @@
     },
     {
       "symbol": "ITC.NS",
+      "analysis": {
+        "positives": [
+          "Trend: price above 50-day and 200-day averages",
+          "Last 6 months: +0.0%",
+          "RSI 43",
+          "Return on equity 27%",
+          "Debt to equity 1%",
+          "P/E 19.6"
+        ],
+        "negatives": [
+          "Last week: -2.6%",
+          "Last month: -0.0%"
+        ],
+        "news": [],
+        "net": 4,
+        "suggestion": "The data leans positive. A small starting position may be reasonable, with a stop-loss set before you buy."
+      },
       "name": "ITC LTD",
       "sector": "Consumer Defensive",
-      "pe": 19.846052,
+      "pe": 19.635761,
       "roe": 0.26790002,
       "debt_equity": 0.683,
       "profit_margin": 0.24441,
@@ -90,6 +145,8 @@
       "ret_1y": -22.2,
       "ret_1w": -2.6,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 42.7,
       "expected_move_pct": 6.9,
       "hist_win_rate_pct": 39.0,
@@ -102,11 +159,27 @@
         "RSI 43: healthy, not overbought",
         "Return on equity 27%: good",
         "Debt to equity 1%: manageable",
-        "P/E 19.8: not expensive"
+        "P/E 19.6: not expensive"
       ]
     },
     {
       "symbol": "SBIN.NS",
+      "analysis": {
+        "positives": [
+          "Trend: price above 50-day and 200-day averages",
+          "Last week: +0.8%",
+          "Last 6 months: +0.1%",
+          "RSI 40",
+          "P/E 11.1"
+        ],
+        "negatives": [
+          "Last month: -0.0%",
+          "Return on equity 15%"
+        ],
+        "news": [],
+        "net": 3,
+        "suggestion": "The data leans positive. A small starting position may be reasonable, with a stop-loss set before you buy."
+      },
       "name": "STATE BANK OF INDIA",
       "sector": "Financial Services",
       "pe": 11.146269,
@@ -124,6 +197,8 @@
       "ret_1y": 13.9,
       "ret_1w": 0.8,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 40.0,
       "expected_move_pct": 7.3,
       "hist_win_rate_pct": 64.0,
@@ -140,6 +215,23 @@
     },
     {
       "symbol": "LT.NS",
+      "analysis": {
+        "positives": [
+          "Trend: price above 50-day and 200-day averages",
+          "Last month: +0.0%",
+          "Last 6 months: +0.0%",
+          "RSI 62",
+          "Return on equity 18%",
+          "P/E 32.5"
+        ],
+        "negatives": [
+          "Last week: -1.6%",
+          "Debt to equity 105%"
+        ],
+        "news": [],
+        "net": 4,
+        "suggestion": "The data leans positive. A small starting position may be reasonable, with a stop-loss set before you buy."
+      },
       "name": "LARSEN & TOUBRO LTD.",
       "sector": "Industrials",
       "pe": 32.506546,
@@ -157,6 +249,8 @@
       "ret_1y": 4.9,
       "ret_1w": -1.6,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 61.7,
       "expected_move_pct": 7.5,
       "hist_win_rate_pct": 57.0,
@@ -176,6 +270,23 @@
   "may_up": [
     {
       "symbol": "SUNPHARMA.NS",
+      "analysis": {
+        "positives": [
+          "Trend: price above 50-day and 200-day averages",
+          "Last week: +2.7%",
+          "Last month: +0.1%",
+          "Last 6 months: +0.1%",
+          "Debt to equity 4%"
+        ],
+        "negatives": [
+          "RSI 82 (outside healthy 40-70 range)",
+          "Return on equity 13%",
+          "P/E 46.6"
+        ],
+        "news": [],
+        "net": 2,
+        "suggestion": "The data is mixed. Wait for the next results, or invest only a small amount with a stop-loss."
+      },
       "name": "SUN PHARMACEUTICAL IND L",
       "sector": "Healthcare",
       "pe": 46.619255,
@@ -193,6 +304,8 @@
       "ret_1y": 19.9,
       "ret_1w": 2.7,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 82.0,
       "expected_move_pct": 6.2,
       "hist_win_rate_pct": 51.0,
@@ -211,6 +324,22 @@
     },
     {
       "symbol": "SBIN.NS",
+      "analysis": {
+        "positives": [
+          "Trend: price above 50-day and 200-day averages",
+          "Last week: +0.8%",
+          "Last 6 months: +0.1%",
+          "RSI 40",
+          "P/E 11.1"
+        ],
+        "negatives": [
+          "Last month: -0.0%",
+          "Return on equity 15%"
+        ],
+        "news": [],
+        "net": 3,
+        "suggestion": "The data leans positive. A small starting position may be reasonable, with a stop-loss set before you buy."
+      },
       "name": "STATE BANK OF INDIA",
       "sector": "Financial Services",
       "pe": 11.146269,
@@ -228,6 +357,8 @@
       "ret_1y": 13.9,
       "ret_1w": 0.8,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 40.0,
       "expected_move_pct": 7.3,
       "hist_win_rate_pct": 64.0,
@@ -246,9 +377,25 @@
   "may_down": [
     {
       "symbol": "BHARTIARTL.NS",
+      "analysis": {
+        "positives": [
+          "Last 6 months: +0.0%",
+          "Return on equity 21%",
+          "P/E 38.2"
+        ],
+        "negatives": [
+          "Last week: -4.8%",
+          "Last month: -0.1%",
+          "RSI 27 (outside healthy 40-70 range)",
+          "Debt to equity 100%"
+        ],
+        "news": [],
+        "net": -1,
+        "suggestion": "The data is mixed. Wait for the next results, or invest only a small amount with a stop-loss."
+      },
       "name": "BHARTI AIRTEL LIMITED",
       "sector": "Communication Services",
-      "pe": 38.877754,
+      "pe": 38.196495,
       "roe": 0.21389,
       "debt_equity": 100.02,
       "profit_margin": 0.13555,
@@ -263,6 +410,8 @@
       "ret_1y": -6.8,
       "ret_1w": -4.8,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 27.5,
       "expected_move_pct": 6.4,
       "hist_win_rate_pct": 58.0,
@@ -275,11 +424,28 @@
         "RSI 27: weak momentum",
         "Return on equity 21%: good",
         "Debt to equity 100%: high debt",
-        "P/E 38.9: not expensive"
+        "P/E 38.2: not expensive"
       ]
     },
     {
       "symbol": "ASIANPAINT.NS",
+      "analysis": {
+        "positives": [
+          "Return on equity 23%",
+          "Debt to equity 21%"
+        ],
+        "negatives": [
+          "Trend: price below 200-day average",
+          "Last week: -3.5%",
+          "Last month: -0.0%",
+          "Last 6 months: -0.1%",
+          "RSI 37 (outside healthy 40-70 range)",
+          "P/E 48.9"
+        ],
+        "news": [],
+        "net": -4,
+        "suggestion": "The data leans negative. Waiting is the data-based suggestion until the picture improves."
+      },
       "name": "ASIAN PAINTS LIMITED",
       "sector": "Basic Materials",
       "pe": 48.949665,
@@ -297,6 +463,8 @@
       "ret_1y": -10.4,
       "ret_1w": -3.5,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 36.6,
       "expected_move_pct": 6.9,
       "hist_win_rate_pct": 52.0,
@@ -315,9 +483,26 @@
     },
     {
       "symbol": "RELIANCE.NS",
+      "analysis": {
+        "positives": [
+          "Debt to equity 44%",
+          "P/E 20.3"
+        ],
+        "negatives": [
+          "Trend: price below 200-day average",
+          "Last week: -1.2%",
+          "Last month: -0.1%",
+          "Last 6 months: -0.1%",
+          "RSI 9 (outside healthy 40-70 range)",
+          "Return on equity 9%"
+        ],
+        "news": [],
+        "net": -4,
+        "suggestion": "The data leans negative. Waiting is the data-based suggestion until the picture improves."
+      },
       "name": "RELIANCE INDUSTRIES LTD",
       "sector": "Energy",
-      "pe": 20.283922,
+      "pe": 20.250496,
       "roe": 0.08759,
       "debt_equity": 44.325,
       "profit_margin": 0.06848,
@@ -332,6 +517,8 @@
       "ret_1y": -20.1,
       "ret_1w": -1.2,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 8.7,
       "expected_move_pct": 7.1,
       "hist_win_rate_pct": 48.0,
@@ -349,6 +536,23 @@
     },
     {
       "symbol": "INFY.NS",
+      "analysis": {
+        "positives": [
+          "Last 6 months: +0.0%",
+          "Return on equity 30%",
+          "Debt to equity 9%",
+          "P/E 14.4"
+        ],
+        "negatives": [
+          "Trend: price below 200-day average",
+          "Last week: -1.1%",
+          "Last month: -0.1%",
+          "RSI 35 (outside healthy 40-70 range)"
+        ],
+        "news": [],
+        "net": 0,
+        "suggestion": "The data is mixed. Wait for the next results, or invest only a small amount with a stop-loss."
+      },
       "name": "INFOSYS LIMITED",
       "sector": "Technology",
       "pe": 14.42743,
@@ -366,6 +570,8 @@
       "ret_1y": -29.3,
       "ret_1w": -1.1,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 35.2,
       "expected_move_pct": 9.5,
       "hist_win_rate_pct": 47.0,
@@ -383,13 +589,29 @@
     },
     {
       "symbol": "TCS.NS",
+      "analysis": {
+        "positives": [
+          "Last 6 months: +0.2%",
+          "RSI 43",
+          "Return on equity 46%",
+          "Debt to equity 10%",
+          "P/E 17.3"
+        ],
+        "negatives": [
+          "Last week: -0.8%",
+          "Last month: -0.1%"
+        ],
+        "news": [],
+        "net": 3,
+        "suggestion": "The data leans positive. A small starting position may be reasonable, with a stop-loss set before you buy."
+      },
       "name": "TATA CONSULTANCY SERV LT",
       "sector": "Technology",
       "pe": 17.34824,
       "roe": 0.45573002,
       "debt_equity": 9.83,
       "profit_margin": 0.1822,
-      "market_cap": 8954403880960,
+      "market_cap": null,
       "price": 2474.9,
       "sma50": 2504.06,
       "sma200": 2326.56,
@@ -400,6 +622,8 @@
       "ret_1y": -19.8,
       "ret_1w": -0.8,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 43.2,
       "expected_move_pct": 9.1,
       "hist_win_rate_pct": 43.0,
@@ -420,6 +644,22 @@
   "stocks": [
     {
       "symbol": "ICICIBANK.NS",
+      "analysis": {
+        "positives": [
+          "Trend: price above 50-day and 200-day averages",
+          "Last month: +0.0%",
+          "Last 6 months: +0.2%",
+          "RSI 41",
+          "Return on equity 16%",
+          "P/E 20.0"
+        ],
+        "negatives": [
+          "Last week: -1.8%"
+        ],
+        "news": [],
+        "net": 5,
+        "suggestion": "The data leans positive. A small starting position may be reasonable, with a stop-loss set before you buy."
+      },
       "name": "ICICI BANK LTD.",
       "sector": "Financial Services",
       "pe": 20.017193,
@@ -437,6 +677,8 @@
       "ret_1y": 21.5,
       "ret_1w": -1.8,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 40.6,
       "expected_move_pct": 6.5,
       "hist_win_rate_pct": 55.0,
@@ -454,13 +696,29 @@
     },
     {
       "symbol": "TCS.NS",
+      "analysis": {
+        "positives": [
+          "Last 6 months: +0.2%",
+          "RSI 43",
+          "Return on equity 46%",
+          "Debt to equity 10%",
+          "P/E 17.3"
+        ],
+        "negatives": [
+          "Last week: -0.8%",
+          "Last month: -0.1%"
+        ],
+        "news": [],
+        "net": 3,
+        "suggestion": "The data leans positive. A small starting position may be reasonable, with a stop-loss set before you buy."
+      },
       "name": "TATA CONSULTANCY SERV LT",
       "sector": "Technology",
       "pe": 17.34824,
       "roe": 0.45573002,
       "debt_equity": 9.83,
       "profit_margin": 0.1822,
-      "market_cap": 8954403880960,
+      "market_cap": null,
       "price": 2474.9,
       "sma50": 2504.06,
       "sma200": 2326.56,
@@ -471,6 +729,8 @@
       "ret_1y": -19.8,
       "ret_1w": -0.8,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 43.2,
       "expected_move_pct": 9.1,
       "hist_win_rate_pct": 43.0,
@@ -489,9 +749,26 @@
     },
     {
       "symbol": "ITC.NS",
+      "analysis": {
+        "positives": [
+          "Trend: price above 50-day and 200-day averages",
+          "Last 6 months: +0.0%",
+          "RSI 43",
+          "Return on equity 27%",
+          "Debt to equity 1%",
+          "P/E 19.6"
+        ],
+        "negatives": [
+          "Last week: -2.6%",
+          "Last month: -0.0%"
+        ],
+        "news": [],
+        "net": 4,
+        "suggestion": "The data leans positive. A small starting position may be reasonable, with a stop-loss set before you buy."
+      },
       "name": "ITC LTD",
       "sector": "Consumer Defensive",
-      "pe": 19.846052,
+      "pe": 19.635761,
       "roe": 0.26790002,
       "debt_equity": 0.683,
       "profit_margin": 0.24441,
@@ -506,6 +783,8 @@
       "ret_1y": -22.2,
       "ret_1w": -2.6,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 42.7,
       "expected_move_pct": 6.9,
       "hist_win_rate_pct": 39.0,
@@ -518,11 +797,27 @@
         "RSI 43: healthy, not overbought",
         "Return on equity 27%: good",
         "Debt to equity 1%: manageable",
-        "P/E 19.8: not expensive"
+        "P/E 19.6: not expensive"
       ]
     },
     {
       "symbol": "SBIN.NS",
+      "analysis": {
+        "positives": [
+          "Trend: price above 50-day and 200-day averages",
+          "Last week: +0.8%",
+          "Last 6 months: +0.1%",
+          "RSI 40",
+          "P/E 11.1"
+        ],
+        "negatives": [
+          "Last month: -0.0%",
+          "Return on equity 15%"
+        ],
+        "news": [],
+        "net": 3,
+        "suggestion": "The data leans positive. A small starting position may be reasonable, with a stop-loss set before you buy."
+      },
       "name": "STATE BANK OF INDIA",
       "sector": "Financial Services",
       "pe": 11.146269,
@@ -540,6 +835,8 @@
       "ret_1y": 13.9,
       "ret_1w": 0.8,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 40.0,
       "expected_move_pct": 7.3,
       "hist_win_rate_pct": 64.0,
@@ -556,6 +853,23 @@
     },
     {
       "symbol": "LT.NS",
+      "analysis": {
+        "positives": [
+          "Trend: price above 50-day and 200-day averages",
+          "Last month: +0.0%",
+          "Last 6 months: +0.0%",
+          "RSI 62",
+          "Return on equity 18%",
+          "P/E 32.5"
+        ],
+        "negatives": [
+          "Last week: -1.6%",
+          "Debt to equity 105%"
+        ],
+        "news": [],
+        "net": 4,
+        "suggestion": "The data leans positive. A small starting position may be reasonable, with a stop-loss set before you buy."
+      },
       "name": "LARSEN & TOUBRO LTD.",
       "sector": "Industrials",
       "pe": 32.506546,
@@ -573,6 +887,8 @@
       "ret_1y": 4.9,
       "ret_1w": -1.6,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 61.7,
       "expected_move_pct": 7.5,
       "hist_win_rate_pct": 57.0,
@@ -590,6 +906,22 @@
     },
     {
       "symbol": "HDFCBANK.NS",
+      "analysis": {
+        "positives": [
+          "Trend: price above 50-day and 200-day averages",
+          "Last 6 months: +0.1%",
+          "RSI 48",
+          "P/E 18.8"
+        ],
+        "negatives": [
+          "Last week: -2.0%",
+          "Last month: -0.0%",
+          "Return on equity 11%"
+        ],
+        "news": [],
+        "net": 1,
+        "suggestion": "The data is mixed. Wait for the next results, or invest only a small amount with a stop-loss."
+      },
       "name": "HDFC BANK LTD",
       "sector": "Financial Services",
       "pe": 18.793442,
@@ -607,6 +939,8 @@
       "ret_1y": -11.2,
       "ret_1w": -2.0,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 48.4,
       "expected_move_pct": 6.9,
       "hist_win_rate_pct": 53.0,
@@ -623,6 +957,23 @@
     },
     {
       "symbol": "SUNPHARMA.NS",
+      "analysis": {
+        "positives": [
+          "Trend: price above 50-day and 200-day averages",
+          "Last week: +2.7%",
+          "Last month: +0.1%",
+          "Last 6 months: +0.1%",
+          "Debt to equity 4%"
+        ],
+        "negatives": [
+          "RSI 82 (outside healthy 40-70 range)",
+          "Return on equity 13%",
+          "P/E 46.6"
+        ],
+        "news": [],
+        "net": 2,
+        "suggestion": "The data is mixed. Wait for the next results, or invest only a small amount with a stop-loss."
+      },
       "name": "SUN PHARMACEUTICAL IND L",
       "sector": "Healthcare",
       "pe": 46.619255,
@@ -640,6 +991,8 @@
       "ret_1y": 19.9,
       "ret_1w": 2.7,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 82.0,
       "expected_move_pct": 6.2,
       "hist_win_rate_pct": 51.0,
@@ -658,6 +1011,22 @@
     },
     {
       "symbol": "KOTAKBANK.NS",
+      "analysis": {
+        "positives": [
+          "Trend: price above 50-day and 200-day averages",
+          "Last month: +0.0%",
+          "Last 6 months: +0.3%",
+          "P/E 23.6"
+        ],
+        "negatives": [
+          "Last week: -1.7%",
+          "RSI 32 (outside healthy 40-70 range)",
+          "Return on equity 12%"
+        ],
+        "news": [],
+        "net": 1,
+        "suggestion": "The data is mixed. Wait for the next results, or invest only a small amount with a stop-loss."
+      },
       "name": "KOTAK MAHINDRA BANK LTD",
       "sector": "Financial Services",
       "pe": 23.632994,
@@ -675,6 +1044,8 @@
       "ret_1y": 17.5,
       "ret_1w": -1.7,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 32.3,
       "expected_move_pct": 6.6,
       "hist_win_rate_pct": 66.0,
@@ -691,6 +1062,22 @@
     },
     {
       "symbol": "HINDUNILVR.NS",
+      "analysis": {
+        "positives": [
+          "Return on equity 22%",
+          "Debt to equity 3%"
+        ],
+        "negatives": [
+          "Last week: -1.9%",
+          "Last month: -0.0%",
+          "Last 6 months: -0.0%",
+          "RSI 35 (outside healthy 40-70 range)",
+          "P/E 47.2"
+        ],
+        "news": [],
+        "net": -3,
+        "suggestion": "The data leans negative. Waiting is the data-based suggestion until the picture improves."
+      },
       "name": "HINDUSTAN UNILEVER LTD.",
       "sector": "Consumer Defensive",
       "pe": 47.180283,
@@ -708,6 +1095,8 @@
       "ret_1y": -4.8,
       "ret_1w": -1.9,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 34.7,
       "expected_move_pct": 6.8,
       "hist_win_rate_pct": 44.0,
@@ -727,9 +1116,25 @@
     },
     {
       "symbol": "AXISBANK.NS",
+      "analysis": {
+        "positives": [
+          "Trend: price above 50-day and 200-day averages",
+          "Last 6 months: +0.0%",
+          "P/E 14.8"
+        ],
+        "negatives": [
+          "Last week: -2.5%",
+          "Last month: -0.0%",
+          "RSI 37 (outside healthy 40-70 range)",
+          "Return on equity 14%"
+        ],
+        "news": [],
+        "net": -1,
+        "suggestion": "The data is mixed. Wait for the next results, or invest only a small amount with a stop-loss."
+      },
       "name": "AXIS BANK LIMITED",
       "sector": "Financial Services",
-      "pe": 14.5392885,
+      "pe": 14.790872,
       "roe": 0.13885,
       "debt_equity": null,
       "profit_margin": 0.37017,
@@ -744,6 +1149,8 @@
       "ret_1y": 13.9,
       "ret_1w": -2.5,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 36.7,
       "expected_move_pct": 7.5,
       "hist_win_rate_pct": 63.0,
@@ -754,14 +1161,30 @@
       "reasons": [
         "Strong uptrend: price above 50-day and 200-day averages",
         "RSI 37: weak momentum",
-        "P/E 14.5: not expensive"
+        "P/E 14.8: not expensive"
       ]
     },
     {
       "symbol": "BHARTIARTL.NS",
+      "analysis": {
+        "positives": [
+          "Last 6 months: +0.0%",
+          "Return on equity 21%",
+          "P/E 38.2"
+        ],
+        "negatives": [
+          "Last week: -4.8%",
+          "Last month: -0.1%",
+          "RSI 27 (outside healthy 40-70 range)",
+          "Debt to equity 100%"
+        ],
+        "news": [],
+        "net": -1,
+        "suggestion": "The data is mixed. Wait for the next results, or invest only a small amount with a stop-loss."
+      },
       "name": "BHARTI AIRTEL LIMITED",
       "sector": "Communication Services",
-      "pe": 38.877754,
+      "pe": 38.196495,
       "roe": 0.21389,
       "debt_equity": 100.02,
       "profit_margin": 0.13555,
@@ -776,6 +1199,8 @@
       "ret_1y": -6.8,
       "ret_1w": -4.8,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 27.5,
       "expected_move_pct": 6.4,
       "hist_win_rate_pct": 58.0,
@@ -788,11 +1213,27 @@
         "RSI 27: weak momentum",
         "Return on equity 21%: good",
         "Debt to equity 100%: high debt",
-        "P/E 38.9: not expensive"
+        "P/E 38.2: not expensive"
       ]
     },
     {
       "symbol": "MARUTI.NS",
+      "analysis": {
+        "positives": [
+          "Last 6 months: +0.0%",
+          "Debt to equity 0%",
+          "P/E 30.9"
+        ],
+        "negatives": [
+          "Last week: -2.0%",
+          "Last month: -0.1%",
+          "RSI 39 (outside healthy 40-70 range)",
+          "Return on equity 13%"
+        ],
+        "news": [],
+        "net": -1,
+        "suggestion": "The data is mixed. Wait for the next results, or invest only a small amount with a stop-loss."
+      },
       "name": "MARUTI SUZUKI INDIA LTD.",
       "sector": "Consumer Cyclical",
       "pe": 30.926558,
@@ -810,6 +1251,8 @@
       "ret_1y": -18.5,
       "ret_1w": -2.0,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 38.5,
       "expected_move_pct": 7.5,
       "hist_win_rate_pct": 56.0,
@@ -826,6 +1269,23 @@
     },
     {
       "symbol": "INFY.NS",
+      "analysis": {
+        "positives": [
+          "Last 6 months: +0.0%",
+          "Return on equity 30%",
+          "Debt to equity 9%",
+          "P/E 14.4"
+        ],
+        "negatives": [
+          "Trend: price below 200-day average",
+          "Last week: -1.1%",
+          "Last month: -0.1%",
+          "RSI 35 (outside healthy 40-70 range)"
+        ],
+        "news": [],
+        "net": 0,
+        "suggestion": "The data is mixed. Wait for the next results, or invest only a small amount with a stop-loss."
+      },
       "name": "INFOSYS LIMITED",
       "sector": "Technology",
       "pe": 14.42743,
@@ -843,6 +1303,8 @@
       "ret_1y": -29.3,
       "ret_1w": -1.1,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 35.2,
       "expected_move_pct": 9.5,
       "hist_win_rate_pct": 47.0,
@@ -860,6 +1322,23 @@
     },
     {
       "symbol": "ASIANPAINT.NS",
+      "analysis": {
+        "positives": [
+          "Return on equity 23%",
+          "Debt to equity 21%"
+        ],
+        "negatives": [
+          "Trend: price below 200-day average",
+          "Last week: -3.5%",
+          "Last month: -0.0%",
+          "Last 6 months: -0.1%",
+          "RSI 37 (outside healthy 40-70 range)",
+          "P/E 48.9"
+        ],
+        "news": [],
+        "net": -4,
+        "suggestion": "The data leans negative. Waiting is the data-based suggestion until the picture improves."
+      },
       "name": "ASIAN PAINTS LIMITED",
       "sector": "Basic Materials",
       "pe": 48.949665,
@@ -877,6 +1356,8 @@
       "ret_1y": -10.4,
       "ret_1w": -3.5,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 36.6,
       "expected_move_pct": 6.9,
       "hist_win_rate_pct": 52.0,
@@ -895,9 +1376,26 @@
     },
     {
       "symbol": "RELIANCE.NS",
+      "analysis": {
+        "positives": [
+          "Debt to equity 44%",
+          "P/E 20.3"
+        ],
+        "negatives": [
+          "Trend: price below 200-day average",
+          "Last week: -1.2%",
+          "Last month: -0.1%",
+          "Last 6 months: -0.1%",
+          "RSI 9 (outside healthy 40-70 range)",
+          "Return on equity 9%"
+        ],
+        "news": [],
+        "net": -4,
+        "suggestion": "The data leans negative. Waiting is the data-based suggestion until the picture improves."
+      },
       "name": "RELIANCE INDUSTRIES LTD",
       "sector": "Energy",
-      "pe": 20.283922,
+      "pe": 20.250496,
       "roe": 0.08759,
       "debt_equity": 44.325,
       "profit_margin": 0.06848,
@@ -912,6 +1410,8 @@
       "ret_1y": -20.1,
       "ret_1w": -1.2,
       "news": [],
+      "week_from": "2026-12-17",
+      "week_to": "2026-12-24",
       "rsi": 8.7,
       "expected_move_pct": 7.1,
       "hist_win_rate_pct": 48.0,
