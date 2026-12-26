@@ -1,5 +1,5 @@
 {
-  "generated": "26 Dec 2026, 20:34 IST",
+  "generated": "26 Dec 2026, 20:38 IST",
   "disclaimer": "Rule-based analysis of public data. Past patterns do not guarantee future returns. Check the company's latest filings before acting.",
   "picks": [
     {
@@ -97,6 +97,69 @@
         "Return on equity 27%: good",
         "Debt to equity 1%: manageable",
         "P/E 19.6: not expensive"
+      ]
+    },
+    {
+      "symbol": "SBIN.NS",
+      "name": "STATE BANK OF INDIA",
+      "sector": "Financial Services",
+      "pe": 11.146269,
+      "roe": 0.14671999,
+      "debt_equity": null,
+      "profit_margin": 0.23044,
+      "market_cap": 10079834210304,
+      "price": 1092.0,
+      "sma50": 1062.31,
+      "sma200": 1032.53,
+      "high_52w": 1206.06,
+      "low_52w": 939.4,
+      "ret_1m": -3.9,
+      "ret_6m": 5.5,
+      "ret_1y": 13.9,
+      "rsi": 40.0,
+      "expected_move_pct": 7.3,
+      "hist_win_rate_pct": 64.0,
+      "hist_median_1m_pct": 1.7,
+      "score": 5,
+      "max_score": 8,
+      "signal": "HOLD / WATCH",
+      "reasons": [
+        "Strong uptrend: price above 50-day and 200-day averages",
+        "6-month return +6%",
+        "RSI 40: healthy, not overbought",
+        "P/E 11.1: not expensive"
+      ]
+    },
+    {
+      "symbol": "LT.NS",
+      "name": "LARSEN & TOUBRO LTD.",
+      "sector": "Industrials",
+      "pe": 32.506546,
+      "roe": 0.17875,
+      "debt_equity": 105.287,
+      "profit_margin": 0.05789,
+      "market_cap": 5806365868032,
+      "price": 4220.0,
+      "sma50": 4037.77,
+      "sma200": 3941.27,
+      "high_52w": 4375.36,
+      "low_52w": 3310.07,
+      "ret_1m": 2.1,
+      "ret_6m": 0.9,
+      "ret_1y": 4.9,
+      "rsi": 61.7,
+      "expected_move_pct": 7.5,
+      "hist_win_rate_pct": 57.0,
+      "hist_median_1m_pct": 1.1,
+      "score": 5,
+      "max_score": 8,
+      "signal": "HOLD / WATCH",
+      "reasons": [
+        "Strong uptrend: price above 50-day and 200-day averages",
+        "RSI 62: healthy, not overbought",
+        "Return on equity 18%: good",
+        "Debt to equity 105%: high debt",
+        "P/E 32.5: not expensive"
       ]
     }
   ],
