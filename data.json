@@ -1,5 +1,5 @@
 {
-  "generated": "26 Dec 2026, 20:14 IST",
+  "generated": "26 Dec 2026, 20:22 IST",
   "disclaimer": "Rule-based analysis of public data. Past patterns do not guarantee future returns. Check the company's latest filings before acting.",
   "picks": [
     {
@@ -42,7 +42,7 @@
       "roe": 0.45573002,
       "debt_equity": 9.83,
       "profit_margin": 0.1822,
-      "market_cap": 8954403880960,
+      "market_cap": null,
       "price": 2474.9,
       "sma50": 2504.06,
       "sma200": 2326.56,
@@ -71,7 +71,7 @@
       "symbol": "ITC.NS",
       "name": "ITC LTD",
       "sector": "Consumer Defensive",
-      "pe": 19.846052,
+      "pe": 19.635761,
       "roe": 0.26790002,
       "debt_equity": 0.683,
       "profit_margin": 0.24441,
@@ -96,7 +96,7 @@
         "RSI 43: healthy, not overbought",
         "Return on equity 27%: good",
         "Debt to equity 1%: manageable",
-        "P/E 19.8: not expensive"
+        "P/E 19.6: not expensive"
       ]
     }
   ],
@@ -141,7 +141,7 @@
       "roe": 0.45573002,
       "debt_equity": 9.83,
       "profit_margin": 0.1822,
-      "market_cap": 8954403880960,
+      "market_cap": null,
       "price": 2474.9,
       "sma50": 2504.06,
       "sma200": 2326.56,
@@ -170,7 +170,7 @@
       "symbol": "ITC.NS",
       "name": "ITC LTD",
       "sector": "Consumer Defensive",
-      "pe": 19.846052,
+      "pe": 19.635761,
       "roe": 0.26790002,
       "debt_equity": 0.683,
       "profit_margin": 0.24441,
@@ -195,7 +195,7 @@
         "RSI 43: healthy, not overbought",
         "Return on equity 27%: good",
         "Debt to equity 1%: manageable",
-        "P/E 19.8: not expensive"
+        "P/E 19.6: not expensive"
       ]
     },
     {
@@ -394,7 +394,7 @@
       "symbol": "AXISBANK.NS",
       "name": "AXIS BANK LIMITED",
       "sector": "Financial Services",
-      "pe": 14.5392885,
+      "pe": 14.790872,
       "roe": 0.13885,
       "debt_equity": null,
       "profit_margin": 0.37017,
@@ -417,14 +417,14 @@
       "reasons": [
         "Strong uptrend: price above 50-day and 200-day averages",
         "RSI 37: weak momentum",
-        "P/E 14.5: not expensive"
+        "P/E 14.8: not expensive"
       ]
     },
     {
       "symbol": "BHARTIARTL.NS",
       "name": "BHARTI AIRTEL LIMITED",
       "sector": "Communication Services",
-      "pe": 38.877754,
+      "pe": 38.196495,
       "roe": 0.21389,
       "debt_equity": 100.02,
       "profit_margin": 0.13555,
@@ -449,7 +449,7 @@
         "RSI 27: weak momentum",
         "Return on equity 21%: good",
         "Debt to equity 100%: high debt",
-        "P/E 38.9: not expensive"
+        "P/E 38.2: not expensive"
       ]
     },
     {
@@ -552,7 +552,7 @@
       "symbol": "RELIANCE.NS",
       "name": "RELIANCE INDUSTRIES LTD",
       "sector": "Energy",
-      "pe": 20.283922,
+      "pe": 20.250496,
       "roe": 0.08759,
       "debt_equity": 44.325,
       "profit_margin": 0.06848,
