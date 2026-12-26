@@ -170,7 +170,7 @@ def main():
         raise SystemExit("No data downloaded. Yahoo may be rate-limiting; try again later.")
 
     stocks.sort(key=lambda r: (r["score"], r["hist_win_rate_pct"]), reverse=True)
-    picks = [r for r in stocks if r["signal"] == "BUY candidate"][:TOP_N]
+    picks = [r for r in stocks if r["signal"] != "EXIT / AVOID"][:TOP_N]  # top 5 by rule score, not already in a downtrend
 
     ist = timezone(timedelta(hours=5, minutes=30))
     data = {

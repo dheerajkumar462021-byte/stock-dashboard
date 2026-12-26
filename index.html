@@ -212,9 +212,10 @@ function render(data) {
   document.getElementById("updated").textContent = "Updated " + data.generated;
   document.getElementById("disclaimer").textContent = data.disclaimer;
 
+  const pickNote = `<div class="card"><b>Top 5 for next month</b><div class="hint">Ranked by rules on trend, momentum, RSI, volume and company numbers, plus how often each stock rose over a month in the past two years. This is not a guaranteed return. Check each stock's signal and details before buying.</div></div>`;
   document.getElementById("picks").innerHTML =
-    data.picks.length ? data.picks.map(stockCard).join("")
-    : `<div class="empty">No stock passes the buy rules today. Holding cash is a valid choice.</div>`;
+    pickNote + (data.picks.length ? data.picks.map(stockCard).join("")
+    : `<div class="empty">No stock looks strong today. Holding cash is a valid choice.</div>`);
 
   document.getElementById("stocklist").innerHTML = data.stocks.map(s => `<option value="${esc(short(s.symbol))}">`).join("");
   drawAll("");
