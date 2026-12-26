@@ -1,11 +1,14 @@
 name: Make video from script
 
 on:
+  push:
+    paths:
+      - "video-maker/scripts/my_script.txt"
   workflow_dispatch:
     inputs:
       script:
-        description: "Full script text"
-        required: true
+        description: "Optional: full script text (leave empty to use the file in the repo)"
+        required: false
         type: string
 
 permissions:
@@ -27,7 +30,8 @@ jobs:
           sudo apt-get install -y ffmpeg
           pip install gtts pillow
 
-      - name: Write the script
+      - name: Write the script from the manual input (optional)
+        if: inputs.script != ''
         env:
           SCRIPT: ${{ inputs.script }}
         run: printf '%s\n' "$SCRIPT" > video-maker/scripts/my_script.txt
