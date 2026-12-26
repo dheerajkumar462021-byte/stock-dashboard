@@ -127,6 +127,22 @@ function watchList(title, list, cls) {
   return `<div class="card"><b>${esc(title)}</b>${items}</div>`;
 }
 
+function analysisBlock(s) {
+  const a = s.analysis;
+  if (!a) return "";
+  const list = arr => arr.length ? arr.map(x => `<li>${esc(x)}</li>`).join("") : "<li>None</li>";
+  const news = a.news.length
+    ? a.news.map(n => `<li>[${esc(n.label)}] <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a></li>`).join("")
+    : "<li>No recent headlines found</li>";
+  return `
+    <div style="margin-top:10px"><b>Analysis (from data, not a prediction)</b>
+      <div class="name">Positive data points</div><ul>${list(a.positives)}</ul>
+      <div class="name">Negative data points</div><ul>${list(a.negatives)}</ul>
+      <div class="name">Recent news, labelled by wording</div><ul>${news}</ul>
+      <div><b>Suggestion:</b> ${esc(a.suggestion)}</div>
+    </div>`;
+}
+
 function stockCard(s) {
   const lo = s.price * (1 - s.expected_move_pct / 100), hi = s.price * (1 + s.expected_move_pct / 100);
   return `
@@ -156,6 +172,7 @@ function stockCard(s) {
         <li>50-day average ${fmtRs(s.sma50)}, 200-day average ${fmtRs(s.sma200)}, RSI ${s.rsi}</li>
         <li>Median 1-month return, past 2 years: ${fmtPct(s.hist_median_1m_pct)}</li>
       </ul>
+      ${analysisBlock(s)}
     </details>
   </div>`;
 }

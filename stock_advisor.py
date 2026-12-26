@@ -60,6 +60,52 @@ def recent_news(symbol):
     return out
 
 
+POS_WORDS = ["profit rises", "profit jumps", "record", "growth", "wins", "order win", "bags order", "beats",
+             "upgrade", "buy rating", "dividend", "bonus", "acquisition", "approval", "strong", "surges", "rally", "raises"]
+NEG_WORDS = ["loss", "falls", "fraud", "probe", "downgrade", "sell rating", "penalty", "default", "slump",
+             "decline", "drops", "lawsuit", "shares fall", "weak", "misses", "tax demand", "debt concern"]
+
+
+def label_news(title):
+    t = title.lower()
+    p = sum(w in t for w in POS_WORDS)
+    n = sum(w in t for w in NEG_WORDS)
+    if p > n:
+        return "positive"
+    if n > p:
+        return "negative"
+    return "neutral"
+
+
+def build_analysis(r, sma50, sma200, last, fund, ret_1w, ret_1m, ret_6m, rsi14, news):
+    pos, neg = [], []
+    if last > sma50 > sma200:
+        pos.append("Trend: price above 50-day and 200-day averages")
+    elif last < sma200:
+        neg.append("Trend: price below 200-day average")
+    (pos if ret_1w > 0 else neg).append(f"Last week: {ret_1w:+.1f}%")
+    (pos if ret_1m > 0 else neg).append(f"Last month: {ret_1m:+.1f}%")
+    (pos if ret_6m > 0 else neg).append(f"Last 6 months: {ret_6m:+.1f}%")
+    (pos if 40 <= rsi14 <= 70 else neg).append(f"RSI {rsi14:.0f}" + ("" if 40 <= rsi14 <= 70 else " (outside healthy 40-70 range)"))
+    if fund["roe"] is not None:
+        (pos if fund["roe"] > 0.15 else neg).append(f"Return on equity {fund['roe']:.0%}")
+    if fund["debt_equity"] is not None:
+        (pos if fund["debt_equity"] < 100 else neg).append(f"Debt to equity {fund['debt_equity']:.0f}%")
+    if fund["pe"] is not None:
+        (pos if 0 < fund["pe"] < 40 else neg).append(f"P/E {fund['pe']:.1f}")
+
+    labelled = [{**n, "label": label_news(n["title"])} for n in news]
+    news_net = sum(1 for n in labelled if n["label"] == "positive") - sum(1 for n in labelled if n["label"] == "negative")
+    net = (len(pos) - len(neg)) + news_net
+    if net >= 3:
+        suggestion = "The data leans positive. A small starting position may be reasonable, with a stop-loss set before you buy."
+    elif net <= -3:
+        suggestion = "The data leans negative. Waiting is the data-based suggestion until the picture improves."
+    else:
+        suggestion = "The data is mixed. Wait for the next results, or invest only a small amount with a stop-loss."
+    return {"positives": pos, "negatives": neg, "news": labelled, "net": net, "suggestion": suggestion}
+
+
 def analyse(symbol):
     df = yf.download(symbol, period="2y", interval="1d", auto_adjust=True, progress=False)
     if df is None or df.empty or len(df) < 260:
@@ -86,6 +132,7 @@ def analyse(symbol):
     hist_median = float(fwd.median())
 
     fund = fundamentals(symbol)
+    ret_1w_v = float(close.iloc[-1] / close.iloc[-6] - 1) * 100
     score, reasons = 0, []
 
     if last > sma50 > sma200:
@@ -138,8 +185,12 @@ def analyse(symbol):
     else:
         signal = "AVOID"
 
+    news = recent_news(symbol)
+    analysis = build_analysis(None, sma50, sma200, last, fund, float(ret_1w_v), ret_1m, ret_6m, rsi14, news)
+
     return {
         "symbol": symbol,
+        "analysis": analysis,
         **fund,
         "price": round(last, 2),
         "sma50": round(sma50, 2),
@@ -150,7 +201,7 @@ def analyse(symbol):
         "ret_6m": round(ret_6m * 100, 1),
         "ret_1y": round(ret_1y * 100, 1),
         "ret_1w": round(float(close.iloc[-1] / close.iloc[-6] - 1) * 100, 1),
-        "news": recent_news(symbol),
+        "news": news,
         "week_from": str(df.index[-6].date()),
         "week_to": str(df.index[-1].date()),
         "rsi": round(rsi14, 1),
