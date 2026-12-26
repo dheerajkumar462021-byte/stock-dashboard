@@ -6,7 +6,7 @@ visiting the public website sees only scrambled data. The dashboard decrypts it
 in your browser after you type the passphrase.
 
 Runs on GitHub Actions. Skips quietly if the secrets are not set.
-Secrets needed: GROWW_API_KEY, GROWW_API_SECRET, HOLDINGS_PASSPHRASE
+Secrets needed: HOLDINGS_PASSPHRASE and either GROWW_ACCESS_TOKEN (daily token) or GROWW_API_KEY + GROWW_API_SECRET (TOTP)
 """
 import base64
 import json
@@ -29,6 +29,11 @@ def b64(raw: bytes) -> str:
 
 
 def get_access_token() -> str:
+    # Preferred: a daily access token from the Groww API keys page (GROWW_ACCESS_TOKEN).
+    token = os.environ.get("GROWW_ACCESS_TOKEN", "").strip()
+    if token:
+        return token
+    # Fallback: TOTP login with API key and TOTP secret.
     api_key = os.environ["GROWW_API_KEY"]
     api_secret = os.environ["GROWW_API_SECRET"]
     totp = pyotp.TOTP(api_secret).now()
@@ -66,7 +71,9 @@ def encrypt(obj: dict, passphrase: str) -> dict:
 
 
 def main():
-    if not all(os.environ.get(k) for k in ("GROWW_API_KEY", "GROWW_API_SECRET", "HOLDINGS_PASSPHRASE")):
+    has_token = bool(os.environ.get("GROWW_ACCESS_TOKEN", "").strip())
+    has_totp = all(os.environ.get(k) for k in ("GROWW_API_KEY", "GROWW_API_SECRET"))
+    if not os.environ.get("HOLDINGS_PASSPHRASE") or not (has_token or has_totp):
         print("Groww secrets not set. Skipping holdings sync.")
         return
 
