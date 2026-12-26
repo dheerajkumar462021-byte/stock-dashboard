@@ -224,8 +224,9 @@ function render(data) {
   document.getElementById("disclaimer").textContent = data.disclaimer;
 
   const pickNote = `<div class="card"><b>Top 5 for next month</b><div class="hint">Ranked by rules on trend, momentum, RSI, volume and company numbers, plus how often each stock rose over a month in the past two years. This is not a guaranteed return. Check each stock's signal and details before buying.</div></div>`;
-  const weekly = watchList("May move up this week (up this week, trend up)", data.may_up, "pos")
-               + watchList("May move down this week (down this week, trend down)", data.may_down, "neg");
+  const span = `${data.week_from} to ${data.week_to}`;
+  const weekly = watchList(`Rose this week (${span}) and above its 50-day average`, data.may_up, "pos")
+               + watchList(`Fell this week (${span}) and below its 50-day average`, data.may_down, "neg");
   document.getElementById("picks").innerHTML =
     pickNote + weekly + (data.picks.length ? data.picks.map(stockCard).join("")
     : `<div class="empty">No stock looks strong today. Holding cash is a valid choice.</div>`);

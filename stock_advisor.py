@@ -151,6 +151,8 @@ def analyse(symbol):
         "ret_1y": round(ret_1y * 100, 1),
         "ret_1w": round(float(close.iloc[-1] / close.iloc[-6] - 1) * 100, 1),
         "news": recent_news(symbol),
+        "week_from": str(df.index[-6].date()),
+        "week_to": str(df.index[-1].date()),
         "rsi": round(rsi14, 1),
         "expected_move_pct": round(monthly_vol * 100, 1),
         "hist_win_rate_pct": round(hist_win * 100, 0),
@@ -201,6 +203,8 @@ def main():
         "generated": datetime.now(ist).strftime("%d %b %Y, %H:%M IST"),
         "disclaimer": "Rule-based analysis of public data. Past patterns do not guarantee future returns. "
                       "Check the company's latest filings before acting.",
+        "week_from": stocks[0]["week_from"],
+        "week_to": stocks[0]["week_to"],
         "picks": picks,
         "may_up": may_up,
         "may_down": may_down,
