@@ -45,6 +45,21 @@ def fundamentals(symbol):
     }
 
 
+def recent_news(symbol):
+    try:
+        items = yf.Ticker(symbol).news or []
+    except Exception:
+        return []
+    out = []
+    for it in items[:3]:
+        c = it.get("content", it) if isinstance(it, dict) else {}
+        title = c.get("title") or it.get("title")
+        url = ((c.get("canonicalUrl") or {}).get("url")) or it.get("link") or ""
+        if title:
+            out.append({"title": title, "url": url})
+    return out
+
+
 def analyse(symbol):
     df = yf.download(symbol, period="2y", interval="1d", auto_adjust=True, progress=False)
     if df is None or df.empty or len(df) < 260:
@@ -134,6 +149,8 @@ def analyse(symbol):
         "ret_1m": round(ret_1m * 100, 1),
         "ret_6m": round(ret_6m * 100, 1),
         "ret_1y": round(ret_1y * 100, 1),
+        "ret_1w": round(float(close.iloc[-1] / close.iloc[-6] - 1) * 100, 1),
+        "news": recent_news(symbol),
         "rsi": round(rsi14, 1),
         "expected_move_pct": round(monthly_vol * 100, 1),
         "hist_win_rate_pct": round(hist_win * 100, 0),
@@ -173,11 +190,20 @@ def main():
     picks = [r for r in stocks if r["signal"] != "EXIT / AVOID"][:TOP_N]  # top 5 by rule score, not already in a downtrend
 
     ist = timezone(timedelta(hours=5, minutes=30))
+    may_up = sorted(
+        [r for r in stocks if r["ret_1w"] > 0 and r["price"] > r["sma50"]],
+        key=lambda r: r["ret_1w"], reverse=True)[:5]
+    may_down = sorted(
+        [r for r in stocks if r["ret_1w"] < 0 and r["price"] < r["sma50"]],
+        key=lambda r: r["ret_1w"])[:5]
+
     data = {
         "generated": datetime.now(ist).strftime("%d %b %Y, %H:%M IST"),
         "disclaimer": "Rule-based analysis of public data. Past patterns do not guarantee future returns. "
                       "Check the company's latest filings before acting.",
         "picks": picks,
+        "may_up": may_up,
+        "may_down": may_down,
         "stocks": stocks,
         "skipped": skipped,
     }

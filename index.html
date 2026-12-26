@@ -116,6 +116,17 @@ function callBadge(call) {
   return `<span class="badge ${map[call] || 'b-avoid'}">${esc(call)}</span>`;
 }
 
+function watchList(title, list, cls) {
+  if (!list || !list.length) return "";
+  const items = list.map(s => `
+    <div style="margin-top:12px">
+      <div class="row"><div class="sym">${esc(short(s.symbol))}</div><div class="${cls}"><b>${fmtPct(s.ret_1w)} this week</b></div></div>
+      <div class="name">${fmtRs(s.price)} · ${esc(s.name)}</div>
+      <ul>${(s.news || []).map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a></li>`).join("") || "<li>No recent headlines found</li>"}</ul>
+    </div>`).join("");
+  return `<div class="card"><b>${esc(title)}</b>${items}</div>`;
+}
+
 function stockCard(s) {
   const lo = s.price * (1 - s.expected_move_pct / 100), hi = s.price * (1 + s.expected_move_pct / 100);
   return `
@@ -213,8 +224,10 @@ function render(data) {
   document.getElementById("disclaimer").textContent = data.disclaimer;
 
   const pickNote = `<div class="card"><b>Top 5 for next month</b><div class="hint">Ranked by rules on trend, momentum, RSI, volume and company numbers, plus how often each stock rose over a month in the past two years. This is not a guaranteed return. Check each stock's signal and details before buying.</div></div>`;
+  const weekly = watchList("May move up this week (up this week, trend up)", data.may_up, "pos")
+               + watchList("May move down this week (down this week, trend down)", data.may_down, "neg");
   document.getElementById("picks").innerHTML =
-    pickNote + (data.picks.length ? data.picks.map(stockCard).join("")
+    pickNote + weekly + (data.picks.length ? data.picks.map(stockCard).join("")
     : `<div class="empty">No stock looks strong today. Holding cash is a valid choice.</div>`);
 
   document.getElementById("stocklist").innerHTML = data.stocks.map(s => `<option value="${esc(short(s.symbol))}">`).join("");
