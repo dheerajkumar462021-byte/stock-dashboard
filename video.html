@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a video from my script</title>
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#f4f6fa; color:#1d2433; }
+  header { background:#2453c7; color:#fff; padding:14px 16px; }
+  header h1 { margin:0; font-size:18px; }
+  main { max-width:720px; margin:0 auto; padding:14px; }
+  .card { background:#fff; border-radius:12px; padding:14px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  label { display:block; font-size:13px; color:#6b7385; margin-bottom:10px; }
+  input, textarea { width:100%; box-sizing:border-box; padding:10px; border:1px solid #d5dbe7; border-radius:10px; font-size:15px; margin-top:4px; font-family:inherit; }
+  textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:14px; }
+  button { width:100%; padding:12px; border:none; border-radius:10px; background:#2453c7; color:#fff; font-size:16px; font-weight:600; cursor:pointer; margin-top:6px; }
+  button.secondary { background:#6b7385; }
+  .hint { font-size:12px; color:#6b7385; line-height:1.5; }
+  #status { font-size:14px; margin-top:10px; }
+  video { width:100%; border-radius:10px; margin-top:8px; background:#000; }
+  pre { white-space:pre-wrap; background:#f6f8fc; padding:10px; border-radius:8px; font-size:13px; }
+</style>
+</head>
+<body>
+<header><h1>Make a video from my script</h1></header>
+<main>
+  <div class="card">
+    <label>GitHub token (saved only in this browser)
+      <input type="password" id="token" placeholder="Paste your fine-grained token">
+    </label>
+    <div class="hint">
+      Create it at github.com → Settings → Developer settings → Fine-grained tokens. Choose only the
+      <b>stock-dashboard</b> repository, and give <b>Actions: Read and write</b> permission.
+    </div>
+  </div>
+
+  <div class="card">
+    <label>Your script (see the format in video-maker/README.md)
+      <textarea id="script" rows="16" placeholder="title: My video&#10;description: ...&#10;tags: ...&#10;&#10;big: 4 runs. | 11 balls.&#10;small: India 2011.&#10;say: Four runs. Eleven balls."></textarea>
+    </label>
+    <button id="go">Start making video</button>
+    <div id="status"></div>
+  </div>
+
+  <div class="card">
+    <button id="check" class="secondary">Check for finished video</button>
+    <div class="hint" id="updated" style="margin-top:8px"></div>
+    <div id="result"></div>
+  </div>
+
+  <p class="hint">A video usually takes 3 to 5 minutes after you start it. Then click "Check for finished video".</p>
+</main>
+
+<script>
+const REPO = "dheerajkumar462021-byte/stock-dashboard";
+const WORKFLOW = "make-video.yml";
+const tokenEl = document.getElementById("token");
+const scriptEl = document.getElementById("script");
+const statusEl = document.getElementById("status");
+const resultEl = document.getElementById("result");
+const updatedEl = document.getElementById("updated");
+
+tokenEl.value = localStorage.getItem("gh_token") || "";
+scriptEl.value = localStorage.getItem("last_script") || "";
+
+document.getElementById("go").addEventListener("click", async () => {
+  const token = tokenEl.value.trim();
+  const script = scriptEl.value.trim();
+  localStorage.setItem("gh_token", token);
+  localStorage.setItem("last_script", script);
+  if (!token || !script) { statusEl.textContent = "Enter your token and script first."; return; }
+  statusEl.textContent = "Starting...";
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+      body: JSON.stringify({ ref: "main", inputs: { script } }),
+    });
+    if (r.status === 204) {
+      statusEl.textContent = "Started. Wait about 3 to 5 minutes, then click Check for finished video.";
+    } else if (r.status === 401 || r.status === 403) {
+      statusEl.textContent = "Token refused. Check that it has Actions: Read and write for this repository.";
+    } else if (r.status === 422) {
+      statusEl.textContent = "The script could not be sent. Make sure it is not empty and not too long.";
+    } else {
+      statusEl.textContent = `Could not start (error ${r.status}).`;
+    }
+  } catch (e) {
+    statusEl.textContent = "Network error. Check your connection and try again.";
+  }
+});
+
+document.getElementById("check").addEventListener("click", async () => {
+  resultEl.innerHTML = "";
+  updatedEl.textContent = "Checking...";
+  try {
+    const head = await fetch(`videos/latest.mp4?t=${Date.now()}`, { method: "HEAD", cache: "no-store" });
+    if (!head.ok) { updatedEl.textContent = "No video yet. Try again in a minute."; return; }
+    const when = head.headers.get("Last-Modified");
+    updatedEl.textContent = when ? `Video updated: ${new Date(when).toLocaleString()}` : "Video found.";
+    const notes = await fetch(`videos/latest-upload.txt?t=${Date.now()}`, { cache: "no-store" }).then(r => r.text()).catch(() => "");
+    resultEl.innerHTML = `
+      <video controls src="videos/latest.mp4?t=${Date.now()}"></video>
+      <p><a href="videos/latest.mp4" download>Download video</a> ·
+         <a href="videos/latest-thumbnail.png" target="_blank">Thumbnail</a></p>
+      <b>Title, description and tags:</b>
+      <pre id="notes"></pre>`;
+    document.getElementById("notes").textContent = notes;
+  } catch (e) {
+    updatedEl.textContent = "Could not check. Try again.";
+  }
+});
+</script>
+</body>
+</html>

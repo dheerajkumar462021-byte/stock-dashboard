@@ -1,12 +1,15 @@
 name: Make video from script
 
 on:
-  push:
-    paths:
-      - "video-maker/scripts/my_script.txt"
-      - "video-maker/make_video.py"
-      - ".github/workflows/make-video.yml"
   workflow_dispatch:
+    inputs:
+      script:
+        description: "Full script text"
+        required: true
+        type: string
+
+permissions:
+  contents: write
 
 jobs:
   video:
@@ -21,16 +24,27 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update -y
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          sudo apt-get install -y ffmpeg
           pip install gtts pillow
 
-      - name: Build video from script
+      - name: Write the script
+        env:
+          SCRIPT: ${{ inputs.script }}
+        run: printf '%s\n' "$SCRIPT" > video-maker/scripts/my_script.txt
+
+      - name: Build the video
         working-directory: video-maker
         run: python make_video.py scripts/my_script.txt
 
-      - name: Upload video, thumbnail and upload notes
-        uses: actions/upload-artifact@v4
-        with:
-          name: video-output
-          path: video-maker/output/
-          retention-days: 14
+      - name: Publish to the videos folder
+        run: |
+          mkdir -p videos
+          cp video-maker/output/video.mp4 videos/latest.mp4
+          cp video-maker/output/thumbnail.png videos/latest-thumbnail.png
+          cp video-maker/output/upload.txt videos/latest-upload.txt
+          git config user.name "stock-dashboard-bot"
+          git config user.email "stock-dashboard-bot@users.noreply.github.com"
+          git add videos
+          git commit -m "New video from script"
+          git pull --rebase origin main
+          git push
