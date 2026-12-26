@@ -24,14 +24,23 @@ jobs:
       - name: Build data.json
         run: python stock_advisor.py
 
-      - name: Commit and push if data changed
+      - name: Sync Groww holdings (encrypted)
+        continue-on-error: true
+        env:
+          GROWW_API_KEY: ${{ secrets.GROWW_API_KEY }}
+          GROWW_API_SECRET: ${{ secrets.GROWW_API_SECRET }}
+          HOLDINGS_PASSPHRASE: ${{ secrets.HOLDINGS_PASSPHRASE }}
+        run: python groww_sync.py
+
+      - name: Commit and push if anything changed
         run: |
           git config user.name "stock-dashboard-bot"
           git config user.email "stock-dashboard-bot@users.noreply.github.com"
           git add data.json
+          if [ -f holdings.enc.json ]; then git add holdings.enc.json; fi
           if git diff --staged --quiet; then
-            echo "No change in data.json"
+            echo "No change to commit"
           else
-            git commit -m "Update stock data"
+            git commit -m "Update stock data and holdings"
             git push
           fi

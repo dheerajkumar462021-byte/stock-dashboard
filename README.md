@@ -34,3 +34,17 @@ A phone-friendly stock dashboard. GitHub Actions refreshes the data every weekda
 - Data comes from Yahoo Finance, which tracks NSE prices. It can be delayed or missing for some stocks. Check important numbers on NSE.
 - GitHub's scheduled runs can start a few minutes late. Yahoo may occasionally block the run; if so, run it again later.
 - The analysis is rule-based. It is not a guarantee of returns, and the decisions and the money are yours. Check the company's latest filings before acting.
+
+## Groww holdings sync (optional)
+
+The workflow can read your Groww holdings each weekday and save them **encrypted**. Only you can open them, with your passphrase, in your browser.
+
+1. **Get Groww API credentials:** log in at https://groww.in/trade-api, open the Trading APIs section, and generate an API key and secret. Use read-only access if Groww offers it. This app only reads holdings. It never places orders.
+2. **Add three secrets:** go to repo Settings → Secrets and variables → Actions → New repository secret. Add:
+   - `GROWW_API_KEY`: your API key
+   - `GROWW_API_SECRET`: your API secret
+   - `HOLDINGS_PASSPHRASE`: a passphrase of your choice (at least 12 characters). Keep a copy somewhere safe, because the data cannot be opened without it.
+3. Run "Update stock data" once from the Actions tab.
+4. On the site, open **My holdings**, type your passphrase, and tap **Unlock Groww holdings**.
+
+Your API secret and passphrase are stored only as GitHub secrets. They are never written into the public files.

@@ -53,6 +53,14 @@
   <div id="picks"></div>
 
   <div id="holdings" hidden>
+    <div class="card" id="syncCard" hidden>
+      <h2 style="margin-top:0">Groww holdings</h2>
+      <div class="hint" id="syncInfo"></div>
+      <input type="password" id="pass" placeholder="Your holdings passphrase" style="margin-top:8px">
+      <button class="action" id="unlock">Unlock Groww holdings</button>
+      <div class="hint" id="unlockMsg">Your passphrase is never stored or sent anywhere.</div>
+    </div>
+
     <div class="card">
       <h2 style="margin-top:0">Settings (saved on this phone only)</h2>
       <div class="formrow">
@@ -169,19 +177,21 @@ function renderHoldings() {
   document.getElementById("s_stopPct").value = st.stopPct;
 
   const list = document.getElementById("holdingList");
-  const hs = getHoldings();
+  const manual = getHoldings().map(h => ({...h, source: "Manual"}));
+  const groww = (window.growwHoldings || []).map(g => ({symbol: g.symbol, buy: g.average_price, qty: g.quantity, source: "Groww"}));
+  const hs = manual.concat(groww);
   if (!window.allStocks) { list.innerHTML = ""; return; }
   if (!hs.length) { list.innerHTML = `<div class="empty">No holdings yet. Add one above.</div>`; return; }
 
   list.innerHTML = hs.map((h, i) => {
     const s = window.allStocks.find(x => short(x.symbol) === h.symbol || x.symbol === h.symbol);
-    if (!s) return `<div class="card"><b>${esc(h.symbol)}</b>: no data for this stock. <button class="small" data-del="${i}">Remove</button></div>`;
+    if (!s) return `<div class="card"><b>${esc(h.symbol)}</b>: no data for this stock. ${h.source === "Manual" ? `<button class="small" data-del="${i}">Remove</button>` : ""}</div>`;
     const c = holdingCall(s, h, st);
     return `
     <div class="card">
       <div class="row">
         <div><div class="sym">${esc(short(s.symbol))}</div><div class="name">${esc(s.name)}</div></div>
-        <div>${callBadge(c.call)}</div>
+        <div>${callBadge(c.call)}<div class="name" style="text-align:right">${esc(h.source)}</div></div>
       </div>
       <div class="stats">
         <div>Now<b>${fmtRs(s.price)}</b></div>
@@ -192,7 +202,7 @@ function renderHoldings() {
         <div>Signal<b style="font-size:12px">${esc(s.signal)}</b></div>
       </div>
       <div><b>${esc(c.call)}:</b> ${esc(c.why)}</div>
-      <div style="text-align:right;margin-top:8px"><button class="small" data-del="${i}">Remove</button></div>
+      ${h.source === "Manual" ? `<div style="text-align:right;margin-top:8px"><button class="small" data-del="${i}">Remove</button></div>` : ""}
     </div>`;
   }).join("");
 }
@@ -247,6 +257,44 @@ document.getElementById("holdingList").addEventListener("click", e => {
   const i = e.target.dataset.del;
   if (i === undefined) return;
   const hs = getHoldings(); hs.splice(Number(i), 1); saveHoldings(hs); renderHoldings();
+});
+
+// ---- Groww holdings: encrypted file made by the sync step, unlocked with your passphrase ----
+window.growwHoldings = [];
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function decryptHoldings(obj, pass) {
+  const keyMaterial = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    {name: "PBKDF2", salt: b64d(obj.salt), iterations: obj.iter, hash: "SHA-256"},
+    keyMaterial, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({name: "AES-GCM", iv: b64d(obj.iv)}, key, b64d(obj.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+fetch("holdings.enc.json", {cache: "no-store"})
+  .then(r => r.ok ? r.json() : null)
+  .then(obj => {
+    if (!obj) return;
+    window.encGrowwObj = obj;
+    document.getElementById("syncCard").hidden = false;
+  })
+  .catch(() => {});
+
+document.getElementById("unlock").addEventListener("click", async () => {
+  const msg = document.getElementById("unlockMsg");
+  const pass = document.getElementById("pass").value;
+  if (!pass || !window.encGrowwObj) { msg.textContent = "Enter your passphrase first."; return; }
+  try {
+    const data = await decryptHoldings(window.encGrowwObj, pass);
+    window.growwHoldings = data.holdings || [];
+    document.getElementById("syncInfo").textContent = "Last synced: " + (data.updated || "unknown");
+    msg.textContent = `Unlocked ${window.growwHoldings.length} Groww holdings for this session.`;
+    document.getElementById("pass").value = "";
+    renderHoldings();
+  } catch (e) {
+    msg.textContent = "Wrong passphrase, or the file could not be read.";
+  }
 });
 
 // Load the data the GitHub Action produced
