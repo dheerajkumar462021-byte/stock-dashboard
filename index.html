@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Stock Dashboard</title>
+<style>
+  :root { --bg:#f4f6fa; --card:#fff; --ink:#1d2433; --muted:#6b7385; --green:#1a8f4c; --amber:#c57a00; --red:#c22f2f; --blue:#2453c7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--blue); color:#fff; padding:14px 16px; position:sticky; top:0; z-index:5; }
+  header h1 { margin:0; font-size:18px; }
+  header small { opacity:.85; }
+  nav { display:flex; gap:6px; padding:10px 12px; background:#fff; position:sticky; top:62px; z-index:4; border-bottom:1px solid #e3e7ef; }
+  nav button { flex:1; padding:9px 4px; border:none; border-radius:8px; background:#eef1f7; font-size:14px; cursor:pointer; color:var(--ink); }
+  nav button.active { background:var(--blue); color:#fff; }
+  main { padding:12px; max-width:640px; margin:0 auto; }
+  .card { background:var(--card); border-radius:12px; padding:14px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .row { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .sym { font-weight:700; font-size:16px; }
+  .name { color:var(--muted); font-size:13px; }
+  .price { font-weight:700; font-size:16px; text-align:right; margin-top:4px; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; color:#fff; }
+  .b-buy { background:var(--green); } .b-hold { background:var(--amber); } .b-exit { background:var(--red); } .b-avoid { background:#7a8190; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:10px 0; font-size:13px; }
+  .stats div { background:#f6f8fc; border-radius:8px; padding:6px; text-align:center; }
+  .stats b { display:block; font-size:14px; }
+  .pos { color:var(--green); } .neg { color:var(--red); }
+  ul { margin:6px 0 0 18px; padding:0; font-size:13px; line-height:1.5; }
+  details { margin-top:8px; font-size:13px; }
+  summary { cursor:pointer; color:var(--blue); font-weight:600; }
+  input, select { width:100%; padding:11px; border:1px solid #d5dbe7; border-radius:10px; font-size:15px; margin-bottom:8px; background:#fff; }
+  .formrow { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  button.action { width:100%; padding:11px; border:none; border-radius:10px; background:var(--blue); color:#fff; font-size:15px; font-weight:600; cursor:pointer; }
+  button.small { padding:6px 10px; border:none; border-radius:8px; background:#eef1f7; color:var(--red); font-size:13px; cursor:pointer; }
+  .disclaimer { font-size:12px; color:var(--muted); padding:0 4px 16px; line-height:1.5; }
+  .empty { text-align:center; color:var(--muted); padding:30px 10px; }
+  h2 { font-size:15px; margin:14px 0 8px; }
+  .hint { font-size:12px; color:var(--muted); margin-top:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>My Stock Dashboard</h1>
+  <small id="updated">Loading data...</small>
+</header>
+<nav>
+  <button class="active" data-tab="picks">Top picks</button>
+  <button data-tab="holdings">My holdings</button>
+  <button data-tab="all">All stocks</button>
+</nav>
+<main>
+  <div id="picks"></div>
+
+  <div id="holdings" hidden>
+    <div class="card">
+      <h2 style="margin-top:0">Settings (saved on this phone only)</h2>
+      <div class="formrow">
+        <div>Budget (Rs)<input type="number" id="s_budget" min="0"></div>
+        <div>Max per stock (%)<input type="number" id="s_maxPct" min="1" max="100"></div>
+      </div>
+      <div>Stop-loss below buy price (%)<input type="number" id="s_stopPct" min="1" max="50"></div>
+      <div class="hint">Your holdings are stored only in this browser. They are not uploaded to GitHub.</div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Add a holding</h2>
+      <input list="stocklist" id="h_symbol" placeholder="Stock, e.g. TCS">
+      <datalist id="stocklist"></datalist>
+      <div class="formrow">
+        <input type="number" id="h_buy" placeholder="Buy price (Rs)" min="0" step="0.01">
+        <input type="number" id="h_qty" placeholder="Quantity" min="0" step="1">
+      </div>
+      <button class="action" id="h_add">Add holding</button>
+    </div>
+
+    <div id="holdingList"></div>
+  </div>
+
+  <div id="all" hidden>
+    <input type="search" id="search" placeholder="Search a stock, e.g. TCS or Infosys">
+    <div id="allList"></div>
+  </div>
+
+  <p class="disclaimer" id="disclaimer"></p>
+</main>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtRs = n => (n == null || isNaN(n)) ? "n/a" : "Rs " + Number(n).toLocaleString("en-IN", {maximumFractionDigits: 0});
+const fmtPct = n => (n == null || isNaN(n)) ? "n/a" : (n > 0 ? "+" : "") + Number(n).toFixed(1) + "%";
+const fmtCr = n => (n == null) ? "n/a" : "Rs " + (n / 1e7).toLocaleString("en-IN", {maximumFractionDigits: 0}) + " Cr";
+const cls = v => v == null ? "" : (v >= 0 ? "pos" : "neg");
+const short = sym => sym.replace(".NS", "");
+
+const DEFAULT_SETTINGS = {budget: 200000, maxPct: 15, stopPct: 8};
+const getSettings = () => ({...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem("settings") || "{}")});
+const saveSettings = s => localStorage.setItem("settings", JSON.stringify(s));
+const getHoldings = () => JSON.parse(localStorage.getItem("holdings") || "[]");
+const saveHoldings = h => localStorage.setItem("holdings", JSON.stringify(h));
+
+function signalBadge(sig) {
+  const map = {"BUY candidate": "b-buy", "HOLD / WATCH": "b-hold", "EXIT / AVOID": "b-exit", "AVOID": "b-avoid"};
+  return `<span class="badge ${map[sig] || 'b-avoid'}">${esc(sig)}</span>`;
+}
+function callBadge(call) {
+  const map = {"HOLD MORE": "b-buy", "HOLD": "b-hold", "TRIM": "b-exit", "EXIT": "b-exit"};
+  return `<span class="badge ${map[call] || 'b-avoid'}">${esc(call)}</span>`;
+}
+
+function stockCard(s) {
+  const lo = s.price * (1 - s.expected_move_pct / 100), hi = s.price * (1 + s.expected_move_pct / 100);
+  return `
+  <div class="card">
+    <div class="row">
+      <div><div class="sym">${esc(short(s.symbol))}</div><div class="name">${esc(s.name)}</div></div>
+      <div>${signalBadge(s.signal)}<div class="price">${fmtRs(s.price)}</div></div>
+    </div>
+    <div class="stats">
+      <div>1 month<b class="${cls(s.ret_1m)}">${fmtPct(s.ret_1m)}</b></div>
+      <div>6 months<b class="${cls(s.ret_6m)}">${fmtPct(s.ret_6m)}</b></div>
+      <div>1 year<b class="${cls(s.ret_1y)}">${fmtPct(s.ret_1y)}</b></div>
+      <div>Score<b>${s.score}/${s.max_score}</b></div>
+      <div>Past 1-month wins<b>${s.hist_win_rate_pct}%</b></div>
+      <div>Typical monthly move<b>±${s.expected_move_pct}%</b></div>
+    </div>
+    <div class="name">Likely 1-month range: ${fmtRs(lo)} to ${fmtRs(hi)}</div>
+    <details>
+      <summary>Why this rating and full details</summary>
+      <ul>${s.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+      <ul>
+        <li>Sector: ${esc(s.sector)}</li>
+        <li>Market cap: ${fmtCr(s.market_cap)}</li>
+        <li>P/E: ${s.pe ?? "n/a"} | ROE: ${s.roe != null ? (s.roe*100).toFixed(1)+"%" : "n/a"} | Debt/Equity: ${s.debt_equity ?? "n/a"}%</li>
+        <li>Profit margin: ${s.profit_margin != null ? (s.profit_margin*100).toFixed(1)+"%" : "n/a"}</li>
+        <li>52-week high ${fmtRs(s.high_52w)}, low ${fmtRs(s.low_52w)}</li>
+        <li>50-day average ${fmtRs(s.sma50)}, 200-day average ${fmtRs(s.sma200)}, RSI ${s.rsi}</li>
+        <li>Median 1-month return, past 2 years: ${fmtPct(s.hist_median_1m_pct)}</li>
+      </ul>
+    </details>
+  </div>`;
+}
+
+// Decide HOLD / HOLD MORE / TRIM / EXIT for one holding you entered.
+function holdingCall(s, h, st) {
+  const value = s.price * h.qty;
+  const pnl = (s.price / h.buy - 1) * 100;
+  const room = Math.max(0, st.budget * st.maxPct / 100 - value);
+  let call, why;
+  if (s.price < h.buy * (1 - st.stopPct / 100)) {
+    call = "EXIT"; why = `Down more than ${st.stopPct}% from your buy price (stop-loss).`;
+  } else if (s.signal === "EXIT / AVOID") {
+    call = "EXIT"; why = "Price fell below its 200-day average.";
+  } else if (s.signal === "BUY candidate" && s.rsi < 70 && s.price > s.sma50) {
+    if (room > 0) { call = "HOLD MORE"; why = `Strong trend. You can add about ${fmtRs(room)} and stay within ${st.maxPct}% of budget.`; }
+    else { call = "HOLD"; why = "Strong trend, but this position is already at your size limit."; }
+  } else if (s.signal === "HOLD / WATCH") {
+    call = "HOLD"; why = "Mixed signals. Keep it, but do not add yet.";
+  } else {
+    call = "TRIM"; why = "Weak signals. Consider reducing the position.";
+  }
+  return {call, why, pnl, value};
+}
+
+function renderHoldings() {
+  const st = getSettings();
+  document.getElementById("s_budget").value = st.budget;
+  document.getElementById("s_maxPct").value = st.maxPct;
+  document.getElementById("s_stopPct").value = st.stopPct;
+
+  const list = document.getElementById("holdingList");
+  const hs = getHoldings();
+  if (!window.allStocks) { list.innerHTML = ""; return; }
+  if (!hs.length) { list.innerHTML = `<div class="empty">No holdings yet. Add one above.</div>`; return; }
+
+  list.innerHTML = hs.map((h, i) => {
+    const s = window.allStocks.find(x => short(x.symbol) === h.symbol || x.symbol === h.symbol);
+    if (!s) return `<div class="card"><b>${esc(h.symbol)}</b>: no data for this stock. <button class="small" data-del="${i}">Remove</button></div>`;
+    const c = holdingCall(s, h, st);
+    return `
+    <div class="card">
+      <div class="row">
+        <div><div class="sym">${esc(short(s.symbol))}</div><div class="name">${esc(s.name)}</div></div>
+        <div>${callBadge(c.call)}</div>
+      </div>
+      <div class="stats">
+        <div>Now<b>${fmtRs(s.price)}</b></div>
+        <div>Your buy<b>${fmtRs(h.buy)}</b></div>
+        <div>Profit/loss<b class="${cls(c.pnl)}">${fmtPct(c.pnl)}</b></div>
+        <div>Qty<b>${h.qty}</b></div>
+        <div>Value<b>${fmtRs(c.value)}</b></div>
+        <div>Signal<b style="font-size:12px">${esc(s.signal)}</b></div>
+      </div>
+      <div><b>${esc(c.call)}:</b> ${esc(c.why)}</div>
+      <div style="text-align:right;margin-top:8px"><button class="small" data-del="${i}">Remove</button></div>
+    </div>`;
+  }).join("");
+}
+
+function render(data) {
+  window.allStocks = data.stocks;
+  document.getElementById("updated").textContent = "Updated " + data.generated;
+  document.getElementById("disclaimer").textContent = data.disclaimer;
+
+  document.getElementById("picks").innerHTML =
+    data.picks.length ? data.picks.map(stockCard).join("")
+    : `<div class="empty">No stock passes the buy rules today. Holding cash is a valid choice.</div>`;
+
+  document.getElementById("stocklist").innerHTML = data.stocks.map(s => `<option value="${esc(short(s.symbol))}">`).join("");
+  drawAll("");
+  renderHoldings();
+}
+
+function drawAll(q) {
+  const term = q.trim().toLowerCase();
+  const list = window.allStocks.filter(s => !term || s.symbol.toLowerCase().includes(term) || s.name.toLowerCase().includes(term));
+  document.getElementById("allList").innerHTML = list.length ? list.map(stockCard).join("") : `<div class="empty">No match.</div>`;
+}
+
+// Events
+document.getElementById("search").addEventListener("input", e => drawAll(e.target.value));
+document.querySelectorAll("nav button").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  ["picks","holdings","all"].forEach(id => document.getElementById(id).hidden = (id !== btn.dataset.tab));
+}));
+["s_budget","s_maxPct","s_stopPct"].forEach(id => document.getElementById(id).addEventListener("change", () => {
+  saveSettings({
+    budget: Number(document.getElementById("s_budget").value) || DEFAULT_SETTINGS.budget,
+    maxPct: Number(document.getElementById("s_maxPct").value) || DEFAULT_SETTINGS.maxPct,
+    stopPct: Number(document.getElementById("s_stopPct").value) || DEFAULT_SETTINGS.stopPct,
+  });
+  renderHoldings();
+}));
+document.getElementById("h_add").addEventListener("click", () => {
+  const symbol = document.getElementById("h_symbol").value.trim().toUpperCase().replace(".NS", "");
+  const buy = Number(document.getElementById("h_buy").value);
+  const qty = Number(document.getElementById("h_qty").value);
+  if (!symbol || !(buy > 0) || !(qty > 0)) { alert("Enter the stock, buy price and quantity."); return; }
+  const hs = getHoldings();
+  hs.push({symbol, buy, qty});
+  saveHoldings(hs);
+  ["h_symbol","h_buy","h_qty"].forEach(id => document.getElementById(id).value = "");
+  renderHoldings();
+});
+document.getElementById("holdingList").addEventListener("click", e => {
+  const i = e.target.dataset.del;
+  if (i === undefined) return;
+  const hs = getHoldings(); hs.splice(Number(i), 1); saveHoldings(hs); renderHoldings();
+});
+
+// Load the data the GitHub Action produced
+fetch("data.json", {cache: "no-store"})
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(render)
+  .catch(err => {
+    document.getElementById("updated").textContent = "Data not ready yet (" + err.message + "). Run the update workflow once on GitHub.";
+  });
+</script>
+</body>
+</html>
