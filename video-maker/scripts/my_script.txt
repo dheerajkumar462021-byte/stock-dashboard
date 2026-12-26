@@ -1,0 +1,48 @@
+# Lines starting with # are comments. Put title, description and tags at the top.
+title: India 2011: The Six That Won the World Cup
+description: The final of the 2011 Cricket World Cup at Wankhede Stadium, told with the key numbers.
+tags: cricket, India 2011, World Cup, Dhoni
+
+big: 4 runs. | 11 balls. | 1 six.
+small: India 2011. World Cup final.
+say: Four runs. Eleven balls. One six. This is India, 2011, the World Cup final.
+
+big: Wankhede. | Mumbai.
+small: The first host nation to win the World Cup.
+say: Wankhede Stadium, Mumbai. India became the first host nation ever to win the World Cup.
+
+big: 274 for 6.
+small: Sri Lanka batting first. Jayawardene made 103 not out.
+say: Sri Lanka made 274 for six. Mahela Jayawardene scored 103 not out.
+
+big: Dhoni moves | himself up.
+small: The captain promotes himself in the order.
+say: Captain Dhoni promoted himself up the order.
+
+big: 109 runs.
+small: Dhoni and Gambhir. An Indian record in a World Cup final.
+say: Dhoni and Gambhir added 109 runs. An Indian record in a World Cup final.
+
+big: Gambhir: 97. | Three runs short.
+small: Bowled by Thisara Perera, from 122 balls.
+say: Gambhir made 97 off 122 balls. Three runs short of a hundred.
+
+big: Tendulkar: | 18 runs.
+small: His last World Cup innings, in front of his home crowd.
+say: Sachin Tendulkar's last World Cup innings. Eighteen runs, in front of his home crowd.
+
+big: Over 48. | Four needed.
+small: Eleven balls left. Nuwan Kulasekara to bowl.
+say: Over forty eight. Four needed from eleven balls. Kulasekara to bowl.
+
+big: THE SIX.
+small: Full delivery. Over the boundary. Into the stands.
+say: He hits it over the boundary, into the stands. India win the World Cup.
+
+big: 277 for 4.
+small: Won by six wickets, with 10 balls to spare.
+say: India finish on 277 for four. Won by six wickets, with ten balls to spare.
+
+big: 28 years | after 1983.
+small: India's second World Cup title.
+say: Twenty eight years after 1983, India lift the World Cup again. Which moment from that night is your favourite? Tell us in the comments.
